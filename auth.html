@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Signup</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .container {
+      width: 380px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .form-box {
+      padding: 40px;
+      text-align: center;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .input-box {
+      position: relative;
+      margin: 20px 0;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 25px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .input-box input::placeholder {
+      color: #ddd;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      background: #fff;
+      color: #764ba2;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: #f1f1f1;
+    }
+
+    .toggle-link {
+      margin-top: 15px;
+      color: #fff;
+      font-size: 14px;
+      text-decoration: none;
+      display: block;
+      cursor: pointer;
+    }
+
+    .toggle-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Hide signup initially */
+    #signup-box {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Login Form -->
+    <div id="login-box" class="form-box">
+      <h2>Login</h2>
+      <form action="/login" method="POST">
+        <div class="input-box">
+          <input type="text" name="username" placeholder="Username" required />
+        </div>
+        <div class="input-box">
+          <input type="password" name="password" placeholder="Password" required />
+        </div>
+        <button class="btn" type="submit">Login</button>
+        <a class="toggle-link" onclick="showSignup()">Don't have an account? Create one</a>
+      </form>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signup-box" class="form-box">
+      <h2>Create Account</h2>
+      <form action="/signup" method="POST">
+        <div class="input-box">
+          <input type="text" name="username" placeholder="Choose Username" required />
+        </div>
+        <div class="input-box">
+          <input type="email" name="email" placeholder="Email" required />
+        </div>
+        <div class="input-box">
+          <input type="password" name="password" placeholder="Choose Password" required />
+        </div>
+        <button class="btn" type="submit">Create Account</button>
+        <a class="toggle-link" onclick="showLogin()">Already have an account? Login</a>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const loginBox = document.getElementById("login-box");
+    const signupBox = document.getElementById("signup-box");
+
+    function showSignup() {
+      loginBox.style.display = "none";
+      signupBox.style.display = "block";
+    }
+
+    function showLogin() {
+      signupBox.style.display = "none";
+      loginBox.style.display = "block";
+    }
+  </script>
+</body>
+</html>
